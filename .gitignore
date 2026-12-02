@@ -1,0 +1,17 @@
+# Archivos de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos
+db.sqlite3
+
+# Entornos virtuales
+venv/
+env/
+
+# Archivos privados
+.env
+
+# Archivos de Django
+staticfiles/
+media/
