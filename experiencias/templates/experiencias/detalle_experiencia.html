@@ -1,4 +1,5 @@
-{% extends 'experiencia/base.html' %}
+
+{% extends 'experiencias/base.html' %}
 
 {% block title %}{{ experiencia.nombre }} | Agencia Turismo{% endblock %}
 
@@ -26,16 +27,43 @@
             <p><strong>Precio por persona:</strong> ${{ experiencia.precio }}</p>
             <p><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</p>
 
+            <hr>
+
+            <h3>Pronóstico del tiempo</h3>
+
+            {% if clima %}
+                <div class="row g-3">
+                    {% for dia in clima %}
+                        <div class="col-md-6">
+                            <div class="card p-3">
+                                <h5>{{ dia.fecha }}</h5>
+                                <p>Máxima: {{ dia.maxima }} °C</p>
+                                <p>Mínima: {{ dia.minima }} °C</p>
+                                <p>{{ dia.condicion }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No se pudo obtener el pronóstico del tiempo en este momento.</p>
+            {% endif %}
+
+            <hr>
+
             {% if user.is_authenticated %}
                 {% if experiencia.cupos_disponibles > 0 %}
                     <form method="POST" action="{% url 'reservar' experiencia.id %}">
                         {% csrf_token %}
 
                         <label for="cantidad_personas">Cantidad de personas:</label>
-                        <input type="number" name="cantidad_personas"
-                               id="cantidad_personas" min="1"
+
+                        <input type="number"
+                               name="cantidad_personas"
+                               id="cantidad_personas"
+                               min="1"
                                max="{{ experiencia.cupos_disponibles }}"
-                               class="form-control mb-3" required>
+                               class="form-control mb-3"
+                               required>
 
                         <button type="submit" class="btn btn-dark">
                             Reservar experiencia
@@ -46,7 +74,9 @@
                 {% endif %}
             {% else %}
                 <p>Debes iniciar sesión para reservar.</p>
-                <a href="{% url 'login' %}" class="btn btn-dark">Iniciar sesión</a>
+                <a href="{% url 'login' %}" class="btn btn-dark">
+                    Iniciar sesión
+                </a>
             {% endif %}
 
         </div>

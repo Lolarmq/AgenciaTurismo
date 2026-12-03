@@ -5,7 +5,7 @@ from django.contrib import messages
 from django.utils import timezone
 from django.db import transaction
 from django.db.models import Q, F, ExpressionWrapper, DecimalField
-
+from .clima import obtener_clima
 from .models import Categoria, Experiencia, Reserva
 
 
@@ -70,10 +70,15 @@ def detalle_experiencia(request, id):
         publicada=True
     )
 
-    return render(request, 'experiencias/detalle_experiencia.html', {
-        'experiencia': experiencia
-    })
+    clima = obtener_clima(
+        experiencia.latitud,
+        experiencia.longitud
+    )
 
+    return render(request, 'experiencias/detalle_experiencia.html', {
+        'experiencia': experiencia,
+        'clima': clima
+    })
 
 @login_required
 def reservar(request, id):
