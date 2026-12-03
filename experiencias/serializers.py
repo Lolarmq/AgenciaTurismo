@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from .models import Experiencia
 
+
 class ExperienciaSerializer(serializers.ModelSerializer):
     categorias = serializers.StringRelatedField(many=True)
 
