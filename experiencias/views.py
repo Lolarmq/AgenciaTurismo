@@ -167,6 +167,3 @@ def cancelar_reserva(request, id):
 
     return redirect('mis_reservas')
 
-
-
-# Create your views here.
