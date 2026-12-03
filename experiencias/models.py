@@ -33,7 +33,7 @@ class Experiencia(models.Model):
     )
 
     capacidad_maxima = models.PositiveIntegerField()
-    cupos_disponibles = models.PositiveIntegerField()
+    cupos_disponibles = models.PositiveIntegerField(default = 0)
 
     publicada = models.BooleanField(default=True)
 
