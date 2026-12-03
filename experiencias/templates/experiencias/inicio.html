@@ -1,0 +1,81 @@
+
+{% extends 'experiencias/base.html' %}
+
+{% block title %}Inicio | Agencia Turismo{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1>Descubre nuevas experiencias</h1>
+        <p>Explora destinos y vive nuevas aventuras.</p>
+
+        <a href="{% url 'catalogo' %}" class="btn btn-dark">
+            Ver experiencias
+        </a>
+    </div>
+
+    <h2 class="mb-4">Próximas experiencias</h2>
+
+    <div class="row g-4">
+
+        {% for experiencia in experiencias %}
+
+            <div class="col-md-4">
+
+                <div class="card">
+
+                    {% if experiencia.imagen %}
+                        <img src="{{ experiencia.imagen.url }}"
+                             class="card-img-top"
+                             alt="{{ experiencia.nombre }}">
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ experiencia.nombre }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ experiencia.descripcion }}
+                        </p>
+
+                        <p>
+                            <strong>Ubicación:</strong>
+                            {{ experiencia.ubicacion }}
+                        </p>
+
+                        <p>
+                            <strong>Fecha:</strong>
+                            {{ experiencia.fecha }}
+                        </p>
+
+                        <p>
+                            <strong>Precio:</strong>
+                            ${{ experiencia.precio }}
+                        </p>
+
+                        <a href="{% url 'detalle_experiencia' experiencia.id %}"
+                           class="btn btn-detalles mt-auto">
+                            Ver detalles
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No hay experiencias disponibles por el momento.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

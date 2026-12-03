@@ -53,7 +53,7 @@ def catalogo(request):
 
     experiencias = experiencias.order_by('fecha')
 
-    return render(request, 'catalogo.html', {
+    return render(request, 'experiencias/catalogo.html', {
         'experiencias': experiencias,
         'categorias': categorias,
         'buscar': buscar,
@@ -70,7 +70,7 @@ def detalle_experiencia(request, id):
         publicada=True
     )
 
-    return render(request, 'detalle_experiencia.html', {
+    return render(request, 'experiencias/detalle_experiencia.html', {
         'experiencia': experiencia
     })
 
@@ -133,7 +133,7 @@ def mis_reservas(request):
         )
     ).order_by('-fecha_reserva')
 
-    return render(request, 'mis_reservas.html', {
+    return render(request, 'experiencias/mis_reservas.html', {
         'reservas': reservas
     })
 
