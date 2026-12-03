@@ -15,7 +15,7 @@ def inicio(request):
         fecha__gte=timezone.localdate()
     ).order_by('fecha')[:6]
 
-    return render(request, 'inicio.html', {
+    return render(request, 'experiencias/inicio.html', {
         'experiencias': experiencias
     })
 
