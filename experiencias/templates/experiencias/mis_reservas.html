@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Mis reservas | Agencia Turismo{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h1 class="mb-4">Mis reservas</h1>
+
+    <div class="row g-4">
+        {% for reserva in reservas %}
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>{{ reserva.experiencia.nombre }}</h5>
+
+                        <p><strong>Fecha de la experiencia:</strong> {{ reserva.experiencia.fecha }}</p>
+                        <p><strong>Personas:</strong> {{ reserva.cantidad_personas }}</p>
+                        <p><strong>Precio por persona:</strong> ${{ reserva.experiencia.precio }}</p>
+                        <p><strong>Total:</strong> ${{ reserva.total }}</p>
+                        <p><strong>Estado:</strong> {{ reserva.get_estado_display }}</p>
+
+                        {% if reserva.estado != 'cancelada' %}
+                            <form method="POST" action="{% url 'cancelar_reserva' reserva.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-dark">
+                                    Cancelar reserva
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Aún no tienes reservas.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'experiencia/base.html' %}
+
+{% block title %}{{ experiencia.nombre }} | Agencia Turismo{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <div class="row g-5">
+
+        <div class="col-md-6">
+            {% if experiencia.imagen %}
+                <img src="{{ experiencia.imagen.url }}"
+                     class="img-fluid rounded"
+                     alt="{{ experiencia.nombre }}">
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            <h1>{{ experiencia.nombre }}</h1>
+
+            <p>{{ experiencia.descripcion }}</p>
+
+            <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+            <p><strong>Fecha:</strong> {{ experiencia.fecha }}</p>
+            <p><strong>Duración:</strong> {{ experiencia.duracion }} horas</p>
+            <p><strong>Precio por persona:</strong> ${{ experiencia.precio }}</p>
+            <p><strong>Cupos disponibles:</strong> {{ experiencia.cupos_disponibles }}</p>
+
+            {% if user.is_authenticated %}
+                {% if experiencia.cupos_disponibles > 0 %}
+                    <form method="POST" action="{% url 'reservar' experiencia.id %}">
+                        {% csrf_token %}
+
+                        <label for="cantidad_personas">Cantidad de personas:</label>
+                        <input type="number" name="cantidad_personas"
+                               id="cantidad_personas" min="1"
+                               max="{{ experiencia.cupos_disponibles }}"
+                               class="form-control mb-3" required>
+
+                        <button type="submit" class="btn btn-dark">
+                            Reservar experiencia
+                        </button>
+                    </form>
+                {% else %}
+                    <p>No quedan cupos disponibles.</p>
+                {% endif %}
+            {% else %}
+                <p>Debes iniciar sesión para reservar.</p>
+                <a href="{% url 'login' %}" class="btn btn-dark">Iniciar sesión</a>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

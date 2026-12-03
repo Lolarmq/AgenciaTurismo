@@ -1,0 +1,75 @@
+{% extends 'experiencias/base.html' %}
+
+{% block title %}Catálogo | Agencia Turismo{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <h1 class="mb-4">Nuestras experiencias</h1>
+
+    <form method="GET" class="row g-3 mb-5">
+
+        <div class="col-md-3">
+            <input type="text" name="buscar" class="form-control"
+                   placeholder="Buscar experiencia" value="{{ buscar|default:'' }}">
+        </div>
+
+        <div class="col-md-3">
+            <select name="categoria" class="form-select">
+                <option value="">Todas las categorías</option>
+                {% for categoria in categorias %}
+                    <option value="{{ categoria.id }}"
+                        {% if categoria_seleccionada == categoria.id|stringformat:"s" %}selected{% endif %}>
+                        {{ categoria.nombre }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="ubicacion" class="form-control"
+                   placeholder="Ubicación" value="{{ ubicacion|default:'' }}">
+        </div>
+
+        <div class="col-md-2">
+            <input type="date" name="fecha" class="form-control"
+                   value="{{ fecha|default:'' }}">
+        </div>
+
+        <div class="col-md-1">
+            <button type="submit" class="btn btn-dark w-100">Filtrar</button>
+        </div>
+
+    </form>
+
+    <div class="row g-4">
+        {% for experiencia in experiencias %}
+            <div class="col-md-4">
+                <div class="card">
+                    {% if experiencia.imagen %}
+                        <img src="{{ experiencia.imagen.url }}"
+                             class="card-img-top" alt="{{ experiencia.nombre }}">
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ experiencia.nombre }}</h5>
+                        <p>{{ experiencia.descripcion|truncatewords:20 }}</p>
+                        <p><strong>Ubicación:</strong> {{ experiencia.ubicacion }}</p>
+                        <p><strong>Fecha:</strong> {{ experiencia.fecha }}</p>
+                        <p><strong>Precio:</strong> ${{ experiencia.precio }}</p>
+                        <p><strong>Cupos:</strong> {{ experiencia.cupos_disponibles }}</p>
+
+                        <a href="{% url 'detalle_experiencia' experiencia.id %}"
+                           class="btn btn-detalles mt-auto">
+                            Ver detalles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No se encontraron experiencias.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}
